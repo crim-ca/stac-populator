@@ -76,13 +76,13 @@ jobs:
 #            allow-failure: false
 #            test-case: test-docker
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
           fetch-depth: "0"
       - name: Setup Python
         # skip python setup if running with docker
         if: ${{ matrix.test-case != 'test-docker' }}
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v7
         with:
           python-version: "${{ matrix.python-version }}"
       - name: Parse Python Version
@@ -90,7 +90,7 @@ jobs:
         run: |
           echo "::set-output name=major:$(echo ${{ matrix.python-version }} | cut -d '.' -f 1)"
           echo "::set-output name=minor:$(echo ${{ matrix.python-version }} | cut -d '.' -f 2)"
-      - uses: actions/cache@v3
+      - uses: actions/cache@v6
         name: Check Proj Lib Pre-Built in Cache
         id: cache-proj
         with:
@@ -118,7 +118,7 @@ jobs:
       - name: Run Tests
         run: make ${{ matrix.test-case }}
       - name: Upload coverage report
-        uses: codecov/codecov-action@v2
+        uses: codecov/codecov-action@v7
         if: ${{ success() && matrix.test-case == 'test-coverage-only' }}
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -131,7 +131,7 @@ jobs:
 #    if: ${{ success() && (contains(github.ref, 'refs/tags') || github.ref == 'refs/heads/master') }}
 #    runs-on: ubuntu-latest
 #    steps:
-#      - uses: actions/checkout@v2
+#      - uses: actions/checkout@v7
 #        with:
 #          fetch-depth: "0"
 #      - name: Get Tag Version
